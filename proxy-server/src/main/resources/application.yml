@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: proxy-server
+  main:
+    web-application-type: none
+  datasource:
+    url: jdbc:postgresql://192.168.74.128:5432/relay
+    username: dbuser_dba
+    password: ZGfttFfzeNyBUiKJp8iBpNVF
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      minimum-idle: 2
+      maximum-pool-size: 10
+      connection-timeout: 5000
+      idle-timeout: 300000
+      max-lifetime: 600000
+  data:
+    redis:
+      host: 192.168.74.128
+      port: 6379
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 32
+          max-idle: 8
+          min-idle: 4
+          max-wait: 3000ms
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    default-statement-timeout: 5
+
+logging:
+  level:
+    com.example: debug
